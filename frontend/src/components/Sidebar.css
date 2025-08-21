@@ -1,0 +1,151 @@
+.sidebar .toggle-btn {
+  position: fixed; /* instead of absolute so it’s not clipped by sidebar width */
+  top: 50%;
+  left: 220px; /* matches open sidebar width */
+  transform: translateY(-50%);
+  background: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 4px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  pointer-events: auto;
+  transition: all 0.3s ease;
+}
+
+/* When collapsed, keep it in same visible position */
+.sidebar.collapsed .toggle-btn {
+  left: 50px; /* matches collapsed sidebar width */
+}
+
+
+.toggle-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sidebar {
+  position: fixed; /* Sticks to left */
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 220px;
+  background-color: white;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000; /* ensure sidebar is above main content */
+  font-family: "Poppins", sans-serif; /* Added font */
+}
+
+.sidebar.collapsed {
+  width: 50px;
+  overflow: hidden;
+  background-color: #d62828; /* red background when closed */
+}
+
+.sidebar.collapsed .menu-icon {
+  font-size: 1.5rem;
+}
+
+.sidebar.collapsed .menu-text {
+  display: none;
+}
+
+
+.sidebar-header {
+  background-color: #d62828;
+  color: white;
+  padding: 1rem;
+  border: 2px solid #b31f1f;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.points {
+  margin-top: 6px;
+  background-color: yellow;
+  color: black;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  display: inline-block;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar nav ul li {
+  padding: 0.7rem 0.5rem;
+  margin-bottom: 0.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+  color: #333;
+}
+
+.sidebar nav ul li:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.sidebar nav ul li.active {
+  background-color: rgba(214, 40, 40, 0.1);
+  color: #d62828;
+  font-weight: 600;
+}
+
+.sidebar nav ul li,
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar nav ul li:hover,
+.logout:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.sidebar nav ul li.active {
+  background-color: rgba(214, 40, 40, 0.1);
+  color: #d62828;
+  font-weight: 600;
+}
+
+/* Icon size */
+.menu-icon {
+  font-size: 1.2rem;
+}
+
+/* Hide text in collapsed mode */
+.sidebar.collapsed .menu-text {
+  display: none;
+}
