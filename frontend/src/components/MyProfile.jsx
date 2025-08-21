@@ -9,7 +9,7 @@ const InputField = ({ label, type="text", placeholder, value, onChange, editable
     <div className="input-edit">
       <input
         type={type}
-        name={name}  // tambahin ini
+        name={name}
         placeholder={placeholder}
         value={value}
         onChange={onChange}
@@ -38,7 +38,6 @@ const PasswordField = ({ label, placeholder, show, setShow, note = "" }) => (
   </div>
 );
 
-
 const MyProfile = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
@@ -50,17 +49,33 @@ const MyProfile = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       const token = localStorage.getItem("authToken");
-      if (!token) return navigate("/");
+      if (!token) {
+        navigate("/");
+        return;
+      }
       try {
         const res = await fetch("http://localhost:5000/profile", {
           headers: { Authorization: `Bearer ${token}` }
         });
-        if (!res.ok) throw new Error("Gagal ambil data profil");
+
+        if (!res.ok) {
+          console.error("Failed to fetch profile:", res.status);
+          return; // ❌ don’t immediately navigate back
+        }
+
         const data = await res.json();
-        setUserData({ username: data.email.split("@")[0], email: data.email, telepon: data.telepon, regional: data.regional, wilayah: data.wilayah, password: "" });
+        if (data?.email) {
+          setUserData({
+            username: data.email.split("@")[0],
+            email: data.email,
+            telepon: data.telepon,
+            regional: data.regional,
+            wilayah: data.wilayah,
+            password: ""
+          });
+        }
       } catch (err) {
-        console.error(err);
-        navigate("/");
+        console.error("Error fetching profile:", err);
       }
     };
     fetchProfile();
